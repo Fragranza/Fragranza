@@ -2286,5 +2286,32 @@
       "rayhaan palawan"
     ],
     "batch": ""
+  },
+  {
+    "id": 125,
+    "name": "Dolce & Gabbana The One EDP",
+    "displayName": "Dolce & Gabbana The One EDP",
+    "prices": {
+      "2": 260,
+      "5": 640,
+      "10": 1120,
+      "15": 1620,
+      "20": 2200,
+      "30": 3420
+    },
+    "premium10": 1280,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "the one edp",
+      "dolce gabbana the one",
+      "d&g the one",
+      "dg the one",
+      "the one"
+    ],
+    "batch": ""
   }
 ]
