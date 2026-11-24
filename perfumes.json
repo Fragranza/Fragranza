@@ -2313,5 +2313,31 @@
       "the one"
     ],
     "batch": ""
+  },
+  {
+    "id": 126,
+    "name": "Lionel Messi EDP",
+    "displayName": "Lionel Messi EDP",
+    "prices": {
+      "2": 200,
+      "5": 460,
+      "10": 820,
+      "15": 1180,
+      "20": 1640,
+      "30": 2480
+    },
+    "premium10": 980,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "male",
+    "featured": false,
+    "tag": "Exclusive",
+    "aliases": [
+      "messi edp",
+      "lionel messi",
+      "messi"
+    ],
+    "batch": ""
   }
 ]
