@@ -2339,5 +2339,31 @@
       "messi"
     ],
     "batch": ""
+  },
+  {
+    "id": 127,
+    "name": "Lattafa Atheeri",
+    "displayName": "Lattafa Atheeri",
+    "prices": {
+      "2": 140,
+      "5": 0,
+      "10": 0,
+      "15": 0,
+      "20": 0,
+      "30": 0
+    },
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "atheeri",
+      "lattafa atheeri"
+    ],
+    "batch": "",
+    "hideVariants": [
+      "roll"
+    ]
   }
 ]
