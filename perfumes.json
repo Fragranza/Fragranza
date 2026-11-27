@@ -2365,5 +2365,32 @@
     "hideVariants": [
       "roll"
     ]
+  },
+  {
+    "id": 128,
+    "name": "Yves Saint Laurent YSL Iced Cologne",
+    "displayName": "Yves Saint Laurent YSL Iced Cologne",
+    "prices": {
+      "2": 420,
+      "5": 1060,
+      "10": 1890,
+      "15": 2890,
+      "20": 3890,
+      "30": 5690
+    },
+    "premium10": 2050,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "male",
+    "featured": false,
+    "aliases": [
+      "ysl iced cologne",
+      "iced cologne",
+      "ysl iced",
+      "yves saint laurent iced",
+      "ysl cologne"
+    ],
+    "batch": ""
   }
 ]
