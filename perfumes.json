@@ -3,6 +3,7 @@
     "id": 121,
     "name": "Giorgio Armani Code Parfum",
     "displayName": "Giorgio Armani Code Parfum",
+    "img": "images/armani-code-parfum.png",
     "prices": {
       "2": 300,
       "5": 800,
@@ -2390,6 +2391,34 @@
       "ysl iced",
       "yves saint laurent iced",
       "ysl cologne"
+    ],
+    "batch": ""
+  },
+  {
+    "id": 129,
+    "name": "Dolce & Gabbana Light Blue Eau Intense EDP",
+    "displayName": "Dolce & Gabbana Light Blue Eau Intense EDP",
+    "prices": {
+      "2": 200,
+      "5": 540,
+      "10": 980,
+      "15": 1440,
+      "20": 1980,
+      "30": 2060
+    },
+    "premium10": 1140,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "light blue eau intense",
+      "d&g light blue",
+      "dg light blue",
+      "dolce gabbana light blue",
+      "light blue intense",
+      "light blue"
     ],
     "batch": ""
   }
