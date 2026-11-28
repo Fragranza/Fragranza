@@ -3,7 +3,6 @@
     "id": 121,
     "name": "Giorgio Armani Code Parfum",
     "displayName": "Giorgio Armani Code Parfum",
-    "img": "images/armani-code-parfum.png",
     "prices": {
       "2": 300,
       "5": 800,
@@ -2404,7 +2403,7 @@
       "10": 980,
       "15": 1440,
       "20": 1980,
-      "30": 2060
+      "30": 2860
     },
     "premium10": 1140,
     "out": false,
