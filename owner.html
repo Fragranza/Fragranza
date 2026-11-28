@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Fragranza" />
 <title>Fragranza — Owner Panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
 :root {
   --bg: #0a0a0a;
@@ -33,7 +33,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 300;
   min-height: 100vh;
   overflow-x: hidden;
@@ -52,7 +52,7 @@ body {
 }
 
 .logo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 26px;
   font-weight: 400;
   letter-spacing: 0.04em;
@@ -140,7 +140,7 @@ body {
   padding: 12px 14px 12px 40px;
   color: var(--text);
   font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 300;
   outline: none;
 }
@@ -161,7 +161,7 @@ body {
 
 .p-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
 .p-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: 400;
   color: var(--text);
@@ -202,7 +202,7 @@ body {
   cursor: pointer;
   transition: all 0.15s;
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 .size-btn:active { transform: scale(0.95); background: rgba(200,169,110,0.15); border-color: var(--accent); }
 .size-btn:disabled { opacity: 0.3; cursor: not-allowed; }
@@ -228,7 +228,7 @@ body {
 }
 .oi-info { flex: 1; min-width: 0; }
 .oi-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 16px;
   font-weight: 400;
   color: var(--text);
@@ -237,6 +237,10 @@ body {
   text-overflow: ellipsis;
 }
 .oi-size { font-size: 12px; color: var(--muted); margin-top: 2px; }
+/* Size picker on order items: change size in place, price updates */
+.oi-select { margin-top: 6px; max-width: 100%; background: var(--bg3); border: 0.5px solid rgba(200,169,110,0.35); border-radius: 6px; color: var(--text); font: 300 12px 'Poppins', sans-serif; padding: 6px 26px 6px 8px; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c8a96e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
+.oi-select:focus { border-color: var(--accent); }
 .oi-price { font-size: 16px; font-weight: 500; color: var(--accent); white-space: nowrap; }
 .oi-remove {
   background: none;
@@ -284,7 +288,7 @@ body {
 }
 .sum-total-label { font-size: 14px; color: var(--muted); }
 .sum-total-amt {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 28px;
   font-weight: 400;
   color: var(--accent);
@@ -296,7 +300,7 @@ body {
   border-radius: var(--radius-sm);
   padding: 12px;
   color: var(--muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   cursor: pointer;
   margin-top: 10px;
@@ -312,7 +316,7 @@ body {
   border-radius: var(--radius-sm);
   padding: 12px;
   color: var(--accent);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   cursor: pointer;
   margin-top: 8px;
@@ -328,7 +332,7 @@ body {
   border-radius: var(--radius-sm);
   padding: 13px;
   color: #0a0a0a;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -358,7 +362,7 @@ body {
   text-align: center;
 }
 .del-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.del-price { font-size: 18px; font-weight: 500; color: var(--accent); font-family: 'Cormorant Garamond', serif; }
+.del-price { font-size: 18px; font-weight: 500; color: var(--accent); font-family: 'Poppins', sans-serif; }
 .del-total { font-size: 11px; color: var(--muted); margin-top: 4px; }
 .btn-copy-inside { background: rgba(92,158,106,0.1); border-color: rgba(92,158,106,0.3); color: #7ec98e; }
 .btn-copy-inside:active { background: rgba(92,158,106,0.2); }
@@ -382,7 +386,7 @@ body {
 .bill-lbl { font-size: 13px; color: var(--muted); }
 .bill-val { font-size: 14px; color: var(--text); font-weight: 500; }
 .bill-total-amt {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 22px;
   font-weight: 400;
   color: var(--accent);
@@ -412,7 +416,7 @@ body {
   padding: 10px 12px;
   color: var(--accent);
   font-size: 16px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 500;
   text-align: right;
   outline: none;
@@ -428,7 +432,7 @@ body {
 }
 .due-label { font-size: 13px; color: var(--muted); }
 .due-amount {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 26px;
   font-weight: 400;
 }
@@ -479,7 +483,7 @@ body {
 
 .filter-row { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
 .filter-row::-webkit-scrollbar { display: none; }
-.filter-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.filter-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap; font-family: 'Poppins', sans-serif; transition: all 0.15s; }
 .filter-btn.active { background: rgba(200,169,110,0.12); border-color: rgba(200,169,110,0.4); color: var(--accent); }
 
 .copy-price-btn {
@@ -488,7 +492,7 @@ body {
   border-radius: var(--radius-sm);
   padding: 4px 9px;
   font-size: 11px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--muted);
   cursor: pointer;
   display: flex;
@@ -517,13 +521,13 @@ body {
 
 /* Calc tab */
 .calc-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
-.calc-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--text); }
+.calc-title { font-family: 'Poppins', sans-serif; font-size: 20px; color: var(--text); }
 .calc-sub { font-size: 11px; color: var(--muted); margin: 2px 0 12px; line-height: 1.5; }
 .calc-card label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 5px; }
 .calc-card .opt { font-size: 10px; color: #666; }
 .calc-card input[type=number], .calc-card input[type=text], .calc-card select {
   width: 100%; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-sm);
-  padding: 10px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+  padding: 10px; color: var(--text); font-family: 'Poppins', sans-serif; font-size: 14px; outline: none;
 }
 .calc-card input:focus, .calc-card select:focus { border-color: var(--accent); }
 .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
@@ -541,7 +545,7 @@ body {
 .cr-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: var(--muted); }
 .cr-row span:last-child { color: var(--text); }
 .cr-total { border-top: 0.5px solid var(--border2); margin-top: 4px; padding-top: 8px; }
-.cr-total span:last-child { color: var(--accent); font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+.cr-total span:last-child { color: var(--accent); font-family: 'Poppins', sans-serif; font-size: 20px; }
 .cr-ref { font-size: 11px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
 details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 .set-title { font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin: 14px 0 8px; }
@@ -558,24 +562,46 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
 .bb-val { color: var(--text); font-weight: 500; }
 .bb-total-row { padding-top: 10px; }
 .bb-total-lbl { font-size: 14px; font-weight: 500; color: var(--text); }
-.bb-total-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--accent); }
+.bb-total-val { font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--accent); }
 .advance-input-row { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 4px 12px; }
 .adv-currency { color: var(--muted); }
-.adv-input { flex: 1; background: none; border: none; outline: none; color: var(--accent); font-size: 18px; font-weight: 500; font-family: 'DM Sans', sans-serif; padding: 9px 0; }
+.adv-input { flex: 1; background: none; border: none; outline: none; color: var(--accent); font-size: 18px; font-weight: 500; font-family: 'Poppins', sans-serif; padding: 9px 0; }
 .due-section { margin-top: 10px; }
 .disc-wrap { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
-.disc-input { width: 100%; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; outline: none; }
+.disc-input { width: 100%; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; color: var(--accent); font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 500; outline: none; }
 .disc-input:focus { border-color: var(--accent); }
 .disc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.disc-chip { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 99px; padding: 6px 13px; font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; cursor: pointer; }
+.disc-chip { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 99px; padding: 6px 13px; font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; cursor: pointer; }
 .disc-chip:active { border-color: var(--accent); color: var(--accent); }
 .disc-hint { font-size: 12px; color: var(--muted); margin-top: 9px; min-height: 16px; }
+
+/* Poppins sizing: the old serif headings ran small, so scale them for Poppins Light */
+.logo { font-size: 20px; font-weight: 300; }
+.p-name { font-size: 15px; font-weight: 300; }
+.oi-name { font-size: 14px; font-weight: 300; }
+.sum-total-amt, .bill-total-amt, .due-amount { font-weight: 300; font-size: 22px; }
+.bb-total-val, .cr-total span:last-child { font-weight: 300; font-size: 20px; }
+.del-price { font-weight: 300; font-size: 16px; }
+.calc-title { font-size: 16px; font-weight: 400; }
+button, input, textarea, select { font-family: 'Poppins', sans-serif; }
+
+/* Partial order tab */
+.pt-field { margin-bottom: 12px; }
+.pt-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pt-opt { background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 4px; text-align: center; cursor: pointer; color: var(--text); font-size: 12px; font-weight: 300; line-height: 1.4; }
+.pt-opt small { display: block; color: var(--accent); font-size: 12px; margin-top: 2px; }
+.pt-opt.active { border-color: var(--accent); background: rgba(200,169,110,0.1); }
+.pt-custom { margin-top: 8px; display: none; }
+.pt-custom.show { display: block; }
+.pt-preview { white-space: pre-wrap; font-size: 12.5px; line-height: 1.7; color: #c8c5bf; background: var(--bg3); border-radius: var(--radius-sm); padding: 12px; margin-top: 10px; font-family: 'Poppins', sans-serif; }
+.pt-btn { width: 100%; background: var(--accent); color: #0a0a0a; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; }
+.pt-btn:active { background: var(--accent2); }
 </style>
 </head>
 <body>
 
 <header class="header">
-  <div class="logo">Frag<span>ranza</span> <span style="font-size:11px;font-family:'DM Sans',sans-serif;background:rgba(200,169,110,0.15);color:var(--accent);border:0.5px solid rgba(200,169,110,0.3);border-radius:99px;padding:2px 8px;vertical-align:middle;letter-spacing:0.06em;">OWNER</span></div>
+  <div class="logo">Frag<span>ranza</span> <span style="font-size:11px;font-family: 'Poppins', sans-serif;background:rgba(200,169,110,0.15);color:var(--accent);border:0.5px solid rgba(200,169,110,0.3);border-radius:99px;padding:2px 8px;vertical-align:middle;letter-spacing:0.06em;">OWNER</span></div>
   <button class="cart-pill" onclick="goTab('order')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
     <span id="cart-count">0</span> items
@@ -586,6 +612,7 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
   <button class="tab active" onclick="goTab('catalog')" id="tab-catalog">Catalog</button>
   <button class="tab" onclick="goTab('order')" id="tab-order">Order</button>
   <button class="tab" onclick="goTab('calc')" id="tab-calc">Calc</button>
+  <button class="tab" onclick="goTab('partial')" id="tab-partial">Partial</button>
 </nav>
 
 <main class="content">
@@ -608,20 +635,20 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
   <!-- ORDER -->
   <div class="page" id="page-order">
     <div id="paste-order-section" style="margin-bottom:12px;">
-      <button onclick="togglePasteBox()" id="paste-toggle-btn" style="width:100%;background:rgba(200,169,110,0.08);border:0.5px solid rgba(200,169,110,0.3);border-radius:var(--radius-sm);padding:11px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      <button onclick="togglePasteBox()" id="paste-toggle-btn" style="width:100%;background:rgba(200,169,110,0.08);border:0.5px solid rgba(200,169,110,0.3);border-radius:var(--radius-sm);padding:11px;color:var(--accent);font-family: 'Poppins', sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
         Paste Customer Order
       </button>
       <div id="paste-box" style="display:none;margin-top:8px;">
-        <textarea id="paste-input" placeholder="Paste customer's copied order here..." style="width:100%;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;resize:vertical;min-height:120px;outline:none;line-height:1.6;" oninput="this.style.borderColor='var(--border2)'"></textarea>
-        <button onclick="importPastedOrder()" style="width:100%;background:var(--accent);border:none;border-radius:var(--radius-sm);padding:11px;color:#0a0a0a;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-top:6px;">Import Order</button>
+        <textarea id="paste-input" placeholder="Paste customer's copied order here..." style="width:100%;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;resize:vertical;min-height:120px;outline:none;line-height:1.6;" oninput="this.style.borderColor='var(--border2)'"></textarea>
+        <button onclick="importPastedOrder()" style="width:100%;background:var(--accent);border:none;border-radius:var(--radius-sm);padding:11px;color:#0a0a0a;font-family: 'Poppins', sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-top:6px;">Import Order</button>
       </div>
     </div>
     <div id="order-list"></div>
     <div id="order-summary"></div>
     <!-- Custom item -->
     <div id="custom-item-section" style="margin-top:10px;">
-      <button onclick="toggleCustomBox()" id="custom-toggle-btn" style="width:100%;background:rgba(255,255,255,0.03);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:11px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      <button onclick="toggleCustomBox()" id="custom-toggle-btn" style="width:100%;background:rgba(255,255,255,0.03);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:11px;color:var(--muted);font-family: 'Poppins', sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
         Add Custom Item
       </button>
@@ -633,14 +660,14 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
           <div>
             <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Perfume</label>
             <select id="custom-perfume" onchange="onCustomPerfumeChange()"
-              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;">
+              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;outline:none;">
               <option value="">— Select —</option>
             </select>
           </div>
           <div>
             <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Size</label>
             <select id="custom-ml" onchange="onCustomMlChange()"
-              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;">
+              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;outline:none;">
               <option value="">— ml —</option>
               <option value="2">2 ml</option>
               <option value="5">5 ml</option>
@@ -655,34 +682,34 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
           <div>
             <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Price (৳) <span id="custom-auto-price" style="color:var(--accent);font-size:10px;"></span></label>
             <input id="custom-price" type="number" min="0" placeholder="Auto / override" inputmode="numeric"
-              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;outline:none;text-align:center;" />
+              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--accent);font-family: 'Poppins', sans-serif;font-size:14px;font-weight:500;outline:none;text-align:center;" />
           </div>
           <div>
             <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Qty</label>
             <input id="custom-qty" type="number" min="1" value="1" inputmode="numeric"
-              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;text-align:center;" />
+              style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:14px;outline:none;text-align:center;" />
           </div>
         </div>
         <div style="margin-bottom:10px;">
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Note (optional)</label>
           <input id="custom-note" type="text" placeholder="e.g. 6ml sprayer bottle, special packaging..."
-            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;" />
+            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;outline:none;" />
         </div>
-        <button onclick="addCustomItem()" style="width:100%;background:var(--accent);border:none;border-radius:var(--radius-sm);padding:11px;color:#0a0a0a;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:12px;">Add to Order</button>
+        <button onclick="addCustomItem()" style="width:100%;background:var(--accent);border:none;border-radius:var(--radius-sm);padding:11px;color:#0a0a0a;font-family: 'Poppins', sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:12px;">Add to Order</button>
 
         <!-- Section B: Freeform note/charge -->
         <div style="font-size:11px;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-top:0.5px solid var(--border);padding-top:12px;">Additional Note / Charge</div>
         <div style="margin-bottom:8px;">
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Note / Item name</label>
           <input id="extra-note-name" type="text" placeholder="e.g. Gift wrapping, Express delivery..."
-            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;" />
+            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;outline:none;" />
         </div>
         <div style="margin-bottom:10px;">
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;">Price (৳) — leave 0 for note only</label>
           <input id="extra-note-price" type="number" min="0" value="0" inputmode="numeric"
-            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;outline:none;text-align:center;" />
+            style="width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;color:var(--accent);font-family: 'Poppins', sans-serif;font-size:14px;font-weight:500;outline:none;text-align:center;" />
         </div>
-        <button onclick="addExtraNote()" style="width:100%;background:none;border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;">Add Note / Charge</button>
+        <button onclick="addExtraNote()" style="width:100%;background:none;border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px;color:var(--text);font-family: 'Poppins', sans-serif;font-size:13px;cursor:pointer;">Add Note / Charge</button>
       </div>
     </div>
   </div>
@@ -765,6 +792,56 @@ details.calc-card > summary { cursor: pointer; font-size: 13px; color: var(--mut
       <button class="btn-clear" onclick="resetCalcCfg()">Reset to defaults</button>
     </details>
 
+  </div>
+
+  <!-- PARTIAL -->
+  <div class="page" id="page-partial">
+    <div class="calc-card">
+      <div class="calc-title">Partial Order</div>
+      <div class="calc-sub">Fill in the bottle, pick payment and delivery, then copy the summary for the customer.</div>
+
+      <div class="pt-field">
+        <label>Perfume name</label>
+        <input id="pt-name" type="text" placeholder="e.g. Dior Sauvage EDP (~70 ml left)" oninput="ptRun()" />
+      </div>
+      <div class="pt-field">
+        <label>Partial price (৳)</label>
+        <input id="pt-price" type="number" inputmode="numeric" min="0" placeholder="0" oninput="ptRun()" />
+      </div>
+
+      <div class="pt-field">
+        <label>Payment method</label>
+        <div class="pt-opts" id="pt-pay">
+          <button class="pt-opt active" data-v="bank" onclick="ptSet('pay','bank')">Bank<small>no charge</small></button>
+          <button class="pt-opt" data-v="bkash" onclick="ptSet('pay','bkash')">bKash<small>+1.5%</small></button>
+          <button class="pt-opt" data-v="nagad" onclick="ptSet('pay','nagad')">Nagad<small>+1.5%</small></button>
+        </div>
+      </div>
+
+      <div class="pt-field">
+        <label>Delivery</label>
+        <div class="pt-opts" id="pt-del">
+          <button class="pt-opt active" data-v="inside" onclick="ptSet('del','inside')">Inside Dhaka<small>৳85</small></button>
+          <button class="pt-opt" data-v="outside" onclick="ptSet('del','outside')">Outside Dhaka<small>৳125</small></button>
+          <button class="pt-opt" data-v="custom" onclick="ptSet('del','custom')">With weight<small>custom</small></button>
+        </div>
+        <div class="pt-custom" id="pt-custom-wrap">
+          <label style="margin-top:4px;">Delivery charge incl. weight charge (৳)</label>
+          <input id="pt-custom" type="number" inputmode="numeric" min="0" placeholder="e.g. 145" oninput="ptRun()" />
+        </div>
+      </div>
+
+      <div class="cr-box">
+        <div class="cr-row"><span>Partial price</span><span id="pt-r-price">৳0</span></div>
+        <div class="cr-row"><span id="pt-r-del-l">Delivery</span><span id="pt-r-del">৳85</span></div>
+        <div class="cr-row" id="pt-r-fee-row" style="display:none;"><span id="pt-r-fee-l">Charge (1.5%)</span><span id="pt-r-fee">৳0</span></div>
+        <div class="cr-row cr-total"><span>Total (full advance)</span><span id="pt-r-total">৳0</span></div>
+      </div>
+
+      <div class="pt-preview" id="pt-preview"></div>
+      <button class="pt-btn" onclick="ptCopy()">Copy summary</button>
+      <button class="btn-clear" onclick="ptReset()">Clear</button>
+    </div>
   </div>
 
 </main>
@@ -891,6 +968,7 @@ function goTab(name) {
   if (name === 'order') renderOrder();
   if (name === 'catalog') renderCatalog();
   if (name === 'calc') initCalc();
+  if (name === 'partial') ptRun();
 }
 
 /* ---- Name helper ---- */
@@ -962,6 +1040,42 @@ function addToOrder(pid, size, variant) {
   showToast(displayNameOf(p).split(' ')[0] + ' ' + sizeText({ size, variant }) + ' added');
 }
 
+// Every size/variant a perfume can be ordered in, with its current price
+const SIZE_SLOTS = [[2,'roll'],[2,'spray'],[5,null],[10,null],[10,'atomizer'],[15,null],[20,null],[30,null]];
+function sizeOptions(p) {
+  return SIZE_SLOTS
+    .filter(([s, v]) => p.prices[s] > 0 && !(v && (p.hideVariants || []).includes(v)))
+    .map(([s, v]) => ({ size: s, variant: v, price: effectivePrice(p, s) + (v === 'atomizer' ? atomExtra(p) : 0) }));
+}
+
+// Dropdown shown under a catalog item in the order list (custom items and notes keep plain text)
+function sizePicker(o, i) {
+  if (o.custom) return '';
+  const p = perfumes.find(x => x.id === o.pid);
+  if (!p) return '';
+  const cur = o.size + '|' + (o.variant || '');
+  return '<select class="oi-select" onchange="changeItemSize(' + i + ', this.value)" aria-label="Change size">' +
+    sizeOptions(p).map(op => {
+      const k = op.size + '|' + (op.variant || '');
+      return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' +
+        sizeLabel(op.size) + ' ml' + (op.variant ? ' · ' + VARIANTS[op.variant] : '') + ' — ৳' + op.price.toLocaleString() + '</option>';
+    }).join('') + '</select>';
+}
+
+function changeItemSize(idx, key) {
+  const o = order[idx];
+  const p = o && perfumes.find(x => x.id === o.pid);
+  if (!p) return;
+  const [s, v] = key.split('|');
+  const size = +s, variant = v || null;
+  o.size = size;
+  o.variant = variant;
+  o.price = effectivePrice(p, size) + (variant === 'atomizer' ? atomExtra(p) : 0);
+  o.origPrice = p.prices[size];
+  renderOrder();
+  showToast('Changed to ' + sizeText(o) + ' — ৳' + o.price.toLocaleString());
+}
+
 function removeFromOrder(idx) {
   order.splice(idx, 1);
   updateBadge();
@@ -994,7 +1108,7 @@ function renderOrder() {
     <div class="order-item">
       <div class="oi-info">
         <div class="oi-name" style="${o.custom ? 'color:var(--accent2);' : ''}">${esc(o.name)}</div>
-        <div class="oi-size">${o.custom ? 'Custom item' : sizeLabel(o.size) + ' ml' + (o.variant ? ' · ' + VARIANTS[o.variant] : '')}</div>
+        ${sizePicker(o, i) || `<div class="oi-size">${o.custom ? 'Custom item' : sizeLabel(o.size) + ' ml' + (o.variant ? ' · ' + VARIANTS[o.variant] : '')}</div>`}
       </div>
       <div class="oi-price">৳${o.price.toLocaleString()}</div>
       <button class="oi-remove" onclick="removeFromOrder(${i})" aria-label="Remove">
@@ -1985,6 +2099,74 @@ function esc(s) {
 }
 
 let toastTimer;
+
+/* ---- PARTIAL ORDER ---- */
+const PT_FEE = 0.015;               // bKash / Nagad charge
+const PT_DEL = { inside: 85, outside: 125 };
+const PT_PAY_NAME = { bank: 'Bank transfer', bkash: 'bKash', nagad: 'Nagad' };
+const PT_DEL_NAME = { inside: 'Inside Dhaka', outside: 'Outside Dhaka', custom: 'incl. weight charge' };
+let ptPay = 'bank', ptDel = 'inside';
+
+function ptSet(kind, v) {
+  if (kind === 'pay') ptPay = v; else ptDel = v;
+  document.querySelectorAll('#pt-' + kind + ' .pt-opt').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  if (kind === 'del') document.getElementById('pt-custom-wrap').classList.toggle('show', v === 'custom');
+  ptRun();
+}
+
+function ptCalc() {
+  const name = document.getElementById('pt-name').value.trim();
+  const price = Math.max(0, Math.round(+document.getElementById('pt-price').value || 0));
+  const del = ptDel === 'custom' ? Math.max(0, Math.round(+document.getElementById('pt-custom').value || 0)) : PT_DEL[ptDel];
+  // 1.5% is charged on everything the customer sends (partial price + delivery)
+  const fee = ptPay === 'bank' ? 0 : Math.ceil((price + del) * PT_FEE);
+  return { name, price, del, fee, total: price + del + fee };
+}
+
+function ptText(c) {
+  const tk = n => '৳' + n.toLocaleString();
+  return 'Fragranza Partial Order\n\n' +
+    'Perfume: ' + (c.name || '—') + '\n\n' +
+    'Partial Price: ' + tk(c.price) + '\n' +
+    'Delivery (' + PT_DEL_NAME[ptDel] + '): ' + tk(c.del) + '\n' +
+    (c.fee ? PT_PAY_NAME[ptPay] + ' Charge (1.5%): ' + tk(c.fee) + '\n' : '') +
+    '\nTotal (Full Advance): ' + tk(c.total) + '\n' +
+    'Payment: ' + PT_PAY_NAME[ptPay] + '\n\n' +
+    'Full advance payment is required. No cancellation or return.';
+}
+
+function ptRun() {
+  const c = ptCalc(), tk = n => '৳' + n.toLocaleString();
+  document.getElementById('pt-r-price').textContent = tk(c.price);
+  document.getElementById('pt-r-del-l').textContent = 'Delivery (' + PT_DEL_NAME[ptDel] + ')';
+  document.getElementById('pt-r-del').textContent = tk(c.del);
+  document.getElementById('pt-r-fee-row').style.display = c.fee ? 'flex' : 'none';
+  document.getElementById('pt-r-fee-l').textContent = PT_PAY_NAME[ptPay] + ' charge (1.5%)';
+  document.getElementById('pt-r-fee').textContent = tk(c.fee);
+  document.getElementById('pt-r-total').textContent = tk(c.total);
+  document.getElementById('pt-preview').textContent = ptText(c);
+}
+
+function ptCopy() {
+  const c = ptCalc();
+  if (!c.name || !c.price) { showToast('Add perfume name and price first'); return; }
+  const text = ptText(c);
+  const done = () => showToast('Partial summary copied!');
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? done() : showToast('Could not copy'); } catch (e) { showToast('Could not copy'); }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
+}
+
+function ptReset() {
+  ['pt-name','pt-price','pt-custom'].forEach(id => document.getElementById(id).value = '');
+  ptSet('pay', 'bank'); ptSet('del', 'inside');
+}
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
