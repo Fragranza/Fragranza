@@ -598,6 +598,24 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
 .pt-preview { white-space: pre-wrap; font-size: 12.5px; line-height: 1.7; color: #c8c5bf; background: var(--bg3); border-radius: var(--radius-sm); padding: 12px; margin-top: 10px; font-family: 'Poppins', sans-serif; }
 .pt-btn { width: 100%; background: var(--accent); color: #0a0a0a; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; }
 .pt-btn:active { background: var(--accent2); }
+.pt-sec { margin: 16px 0 12px; padding-top: 14px; border-top: 0.5px solid var(--border); }
+.pt-sec-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.pt-res { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.pt-r { display: flex; align-items: center; gap: 8px; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; }
+.pt-r-name { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+.pt-r select { max-width: 46%; background: var(--bg2); border: 0.5px solid rgba(200,169,110,0.35); border-radius: 6px; color: var(--text); font: 300 12px 'Poppins', sans-serif; padding: 6px 4px; }
+.pt-add { background: var(--accent); color: #0a0a0a; border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 500; cursor: pointer; }
+.pt-dec { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.pt-dec:last-child { border-bottom: none; }
+.pt-dec-info { flex: 1; min-width: 0; }
+.pt-dec-info small { display: block; color: var(--muted); font-size: 11px; }
+.pt-qty { display: flex; align-items: center; gap: 6px; }
+.pt-qty button { width: 24px; height: 24px; border-radius: 99px; border: 0.5px solid var(--border2); background: none; color: var(--text); cursor: pointer; font-size: 14px; line-height: 1; }
+.pt-dec-price { color: var(--accent); min-width: 56px; text-align: right; white-space: nowrap; }
+.pt-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 15px; padding: 2px 4px; }
+.pt-x:active { color: var(--danger); }
+.pt-cust { display: grid; grid-template-columns: 1fr 90px auto; gap: 6px; margin-top: 8px; }
+.pt-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -811,6 +829,18 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
         <input id="pt-price" type="number" inputmode="numeric" min="0" placeholder="0" oninput="ptRun()" />
       </div>
 
+      <div class="pt-sec">
+        <div class="pt-sec-title">Add decants with this partial</div>
+        <input id="pt-dsearch" type="text" placeholder="Search a perfume to add as decant..." oninput="ptSearch()" autocomplete="off" />
+        <div class="pt-res" id="pt-res"></div>
+        <div class="pt-cust">
+          <input id="pt-cname" type="text" placeholder="Other decant (not in list)" />
+          <input id="pt-cprice" type="number" inputmode="numeric" min="0" placeholder="৳" />
+          <button class="pt-add" onclick="ptAddCustom()">Add</button>
+        </div>
+        <div id="pt-decants" style="margin-top:10px;"></div>
+      </div>
+
       <div class="pt-field">
         <label>Payment method</label>
         <div class="pt-opts" id="pt-pay">
@@ -833,11 +863,20 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
         </div>
       </div>
 
+      <div class="pt-field">
+        <label>Advance already paid (৳)</label>
+        <input id="pt-adv" type="number" inputmode="numeric" min="0" placeholder="0" oninput="ptRun()" />
+        <div class="pt-note">Leave empty if nothing is paid yet. The summary will show the balance still due.</div>
+      </div>
+
       <div class="cr-box">
         <div class="cr-row"><span>Partial price</span><span id="pt-r-price">৳0</span></div>
+        <div class="cr-row" id="pt-r-dec-row" style="display:none;"><span id="pt-r-dec-l">Decants</span><span id="pt-r-dec">৳0</span></div>
         <div class="cr-row"><span id="pt-r-del-l">Delivery</span><span id="pt-r-del">৳85</span></div>
         <div class="cr-row" id="pt-r-fee-row" style="display:none;"><span id="pt-r-fee-l">Charge (1.5%)</span><span id="pt-r-fee">৳0</span></div>
-        <div class="cr-row cr-total"><span>Total (full advance)</span><span id="pt-r-total">৳0</span></div>
+        <div class="cr-row cr-total"><span>Total bill</span><span id="pt-r-total">৳0</span></div>
+        <div class="cr-row" id="pt-r-adv-row" style="display:none;"><span>Advance paid</span><span id="pt-r-adv">৳0</span></div>
+        <div class="cr-row cr-total" id="pt-r-bal-row" style="display:none;"><span id="pt-r-bal-l">Balance due</span><span id="pt-r-bal">৳0</span></div>
       </div>
 
       <div class="pt-preview" id="pt-preview"></div>
@@ -2116,36 +2155,104 @@ function ptSet(kind, v) {
   ptRun();
 }
 
+let ptDecants = [];   // { pid, name, size, variant, price, qty }
+
+function ptSearch() {
+  const q = document.getElementById('pt-dsearch').value.toLowerCase().trim();
+  const el = document.getElementById('pt-res');
+  if (!q) { el.innerHTML = ''; return; }
+  const list = perfumes.filter(p => !p.out && ((p.displayName || p.name).toLowerCase().includes(q) || (p.aliases || []).some(x => x.toLowerCase().includes(q)))).slice(0, 6);
+  if (!list.length) { el.innerHTML = '<div class="pt-note">No perfume found</div>'; return; }
+  el.innerHTML = list.map(p =>
+    '<div class="pt-r"><div class="pt-r-name">' + esc(p.displayName || p.name) + '</div>' +
+    '<select id="pts-' + p.id + '">' + sizeOptions(p).map(o => {
+      const k = o.size + '|' + (o.variant || '');
+      return '<option value="' + k + '">' + sizeLabel(o.size) + 'ml' + (o.variant ? ' ' + VARIANTS[o.variant] : '') + ' — ৳' + o.price.toLocaleString() + '</option>';
+    }).join('') + '</select>' +
+    '<button class="pt-add" onclick="ptAddDecant(' + p.id + ')">Add</button></div>').join('');
+}
+
+function ptAddDecant(pid) {
+  const p = perfumes.find(x => x.id === pid); if (!p) return;
+  const [s, v] = document.getElementById('pts-' + pid).value.split('|');
+  const size = +s, variant = v || null;
+  const price = effectivePrice(p, size) + (variant === 'atomizer' ? atomExtra(p) : 0);
+  const ex = ptDecants.find(d => d.pid === pid && d.size === size && d.variant === variant);
+  if (ex) ex.qty++; else ptDecants.push({ pid, name: p.displayName || p.name, size, variant, price, qty: 1 });
+  showToast((p.displayName || p.name).split(' ')[0] + ' ' + sizeText({ size, variant }) + ' added');
+  ptRun();
+}
+
+function ptAddCustom() {
+  const name = document.getElementById('pt-cname').value.trim();
+  const price = Math.round(+document.getElementById('pt-cprice').value || 0);
+  if (!name || !price) { showToast('Add decant name and price'); return; }
+  ptDecants.push({ pid: null, name, size: null, variant: null, price, qty: 1 });
+  document.getElementById('pt-cname').value = ''; document.getElementById('pt-cprice').value = '';
+  ptRun();
+}
+
+function ptQty(i, d) {
+  ptDecants[i].qty += d;
+  if (ptDecants[i].qty < 1) ptDecants.splice(i, 1);
+  ptRun();
+}
+function ptRemove(i) { ptDecants.splice(i, 1); ptRun(); }
+function ptDecLabel(d) { return d.name + (d.size ? ' ' + sizeText(d) : ''); }
+
 function ptCalc() {
   const name = document.getElementById('pt-name').value.trim();
   const price = Math.max(0, Math.round(+document.getElementById('pt-price').value || 0));
+  const dec = ptDecants.reduce((t, d) => t + d.price * d.qty, 0);
   const del = ptDel === 'custom' ? Math.max(0, Math.round(+document.getElementById('pt-custom').value || 0)) : PT_DEL[ptDel];
-  // 1.5% is charged on everything the customer sends (partial price + delivery)
-  const fee = ptPay === 'bank' ? 0 : Math.ceil((price + del) * PT_FEE);
-  return { name, price, del, fee, total: price + del + fee };
+  // 1.5% is charged on everything the customer sends (partial + decants + delivery)
+  const fee = ptPay === 'bank' ? 0 : Math.ceil((price + dec + del) * PT_FEE);
+  const total = price + dec + del + fee;
+  const adv = Math.max(0, Math.round(+document.getElementById('pt-adv').value || 0));
+  return { name, price, dec, del, fee, total, adv, bal: total - adv };
 }
 
 function ptText(c) {
   const tk = n => '৳' + n.toLocaleString();
-  return 'Fragranza Partial Order\n\n' +
-    'Perfume: ' + (c.name || '—') + '\n\n' +
-    'Partial Price: ' + tk(c.price) + '\n' +
-    'Delivery (' + PT_DEL_NAME[ptDel] + '): ' + tk(c.del) + '\n' +
+  let t = 'Fragranza Partial Order\n\nPerfume: ' + (c.name || '—') + '\nPartial Price: ' + tk(c.price) + '\n';
+  if (ptDecants.length) {
+    t += '\nDecants:\n' + ptDecants.map(d => '- ' + ptDecLabel(d) + (d.qty > 1 ? ' x' + d.qty : '') + ' — ' + tk(d.price * d.qty)).join('\n') +
+         '\nDecants Total: ' + tk(c.dec) + '\n';
+  }
+  t += '\nDelivery (' + PT_DEL_NAME[ptDel] + '): ' + tk(c.del) + '\n' +
     (c.fee ? PT_PAY_NAME[ptPay] + ' Charge (1.5%): ' + tk(c.fee) + '\n' : '') +
-    '\nTotal (Full Advance): ' + tk(c.total) + '\n' +
-    'Payment: ' + PT_PAY_NAME[ptPay] + '\n\n' +
-    'Full advance payment is required. No cancellation or return.';
+    '\nTotal Bill: ' + tk(c.total) + '\n';
+  if (c.adv > 0) {
+    t += 'Advance Paid: ' + tk(c.adv) + '\n' +
+      (c.bal > 0 ? 'Balance Due: ' + tk(c.bal) : c.bal === 0 ? 'Balance Due: ৳0 (fully paid)' : 'Extra Paid: ' + tk(-c.bal)) + '\n';
+  }
+  t += 'Payment: ' + PT_PAY_NAME[ptPay] + '\n\nFull advance payment is required. No cancellation or return.';
+  return t;
 }
 
 function ptRun() {
   const c = ptCalc(), tk = n => '৳' + n.toLocaleString();
   document.getElementById('pt-r-price').textContent = tk(c.price);
+  const n = ptDecants.reduce((t, d) => t + d.qty, 0);
+  document.getElementById('pt-r-dec-row').style.display = n ? 'flex' : 'none';
+  document.getElementById('pt-r-dec-l').textContent = 'Decants (' + n + ')';
+  document.getElementById('pt-r-dec').textContent = tk(c.dec);
+  document.getElementById('pt-decants').innerHTML = ptDecants.map((d, i) =>
+    '<div class="pt-dec"><div class="pt-dec-info">' + esc(d.name) + '<small>' + (d.size ? esc(sizeText(d)) : 'Custom') + ' · ৳' + d.price.toLocaleString() + ' each</small></div>' +
+    '<div class="pt-qty"><button onclick="ptQty(' + i + ',-1)" aria-label="Less">−</button><span>' + d.qty + '</span><button onclick="ptQty(' + i + ',1)" aria-label="More">+</button></div>' +
+    '<div class="pt-dec-price">৳' + (d.price * d.qty).toLocaleString() + '</div>' +
+    '<button class="pt-x" onclick="ptRemove(' + i + ')" aria-label="Remove">✕</button></div>').join('');
   document.getElementById('pt-r-del-l').textContent = 'Delivery (' + PT_DEL_NAME[ptDel] + ')';
   document.getElementById('pt-r-del').textContent = tk(c.del);
   document.getElementById('pt-r-fee-row').style.display = c.fee ? 'flex' : 'none';
   document.getElementById('pt-r-fee-l').textContent = PT_PAY_NAME[ptPay] + ' charge (1.5%)';
   document.getElementById('pt-r-fee').textContent = tk(c.fee);
   document.getElementById('pt-r-total').textContent = tk(c.total);
+  document.getElementById('pt-r-adv-row').style.display = c.adv ? 'flex' : 'none';
+  document.getElementById('pt-r-adv').textContent = tk(c.adv);
+  document.getElementById('pt-r-bal-row').style.display = c.adv ? 'flex' : 'none';
+  document.getElementById('pt-r-bal-l').textContent = c.bal < 0 ? 'Extra paid' : 'Balance due';
+  document.getElementById('pt-r-bal').textContent = tk(Math.abs(c.bal));
   document.getElementById('pt-preview').textContent = ptText(c);
 }
 
@@ -2165,7 +2272,8 @@ function ptCopy() {
 }
 
 function ptReset() {
-  ['pt-name','pt-price','pt-custom'].forEach(id => document.getElementById(id).value = '');
+  ['pt-name','pt-price','pt-custom','pt-adv','pt-dsearch','pt-cname','pt-cprice'].forEach(id => document.getElementById(id).value = '');
+  ptDecants = []; document.getElementById('pt-res').innerHTML = '';
   ptSet('pay', 'bank'); ptSet('del', 'inside');
 }
 
