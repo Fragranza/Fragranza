@@ -2420,5 +2420,30 @@
       "light blue"
     ],
     "batch": ""
+  },
+  {
+    "id": 130,
+    "name": "French Avenue Eau de Brun",
+    "displayName": "French Avenue Eau de Brun",
+    "prices": {
+      "2": 160,
+      "5": 380,
+      "10": 680,
+      "15": 1040,
+      "20": 1440,
+      "30": 2060
+    },
+    "premium10": 840,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "eau de brun",
+      "french avenue brun",
+      "fa eau de brun"
+    ],
+    "batch": ""
   }
 ]
