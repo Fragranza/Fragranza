@@ -4,7 +4,7 @@
     "name": "Giorgio Armani Code Parfum",
     "displayName": "Giorgio Armani Code Parfum",
     "prices": {
-      "2": 300,
+      "2": 0,
       "5": 800,
       "10": 1550,
       "15": 2250,
@@ -1690,8 +1690,8 @@
   },
   {
     "id": 99,
-    "name": "Royal Blend Sequoia - Extrait",
-    "displayName": "Royal Blend Sequoia - Extrait",
+    "name": "French Avenue Royal Blend Sequoia - Extrait",
+    "displayName": "French Avenue Royal Blend Sequoia - Extrait",
     "prices": {
       "2": 140,
       "5": 320,
@@ -1709,7 +1709,9 @@
       "sequoia",
       "royal blend sequoia",
       "sequoia extrait",
-      "royal blend"
+      "royal blend",
+      "french avenue sequoia",
+      "french avenue royal blend sequoia"
     ],
     "batch": ""
   },
