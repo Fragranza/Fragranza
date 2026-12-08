@@ -4,7 +4,7 @@
     "name": "Giorgio Armani Code Parfum",
     "displayName": "Giorgio Armani Code Parfum",
     "prices": {
-      "2": 0,
+      "2": 300,
       "5": 800,
       "10": 1550,
       "15": 2250,
@@ -691,7 +691,7 @@
       "20": 1200,
       "30": 1820
     },
-    "out": false,
+    "out": true,
     "sale": false,
     "offer": null,
     "gender": "unisex",
@@ -776,30 +776,6 @@
       "afnan 9pm rebel",
       "afnan rebel",
       "rebel"
-    ],
-    "batch": ""
-  },
-  {
-    "id": 52,
-    "name": "Rasasi Hawas Malibu",
-    "displayName": "Rasasi Hawas Malibu",
-    "prices": {
-      "2": 140,
-      "5": 320,
-      "10": 560,
-      "15": 820,
-      "20": 1150,
-      "30": 1680
-    },
-    "out": false,
-    "sale": false,
-    "offer": null,
-    "gender": "male",
-    "featured": false,
-    "aliases": [
-      "malibu",
-      "hawas malibu",
-      "rasasi malibu"
     ],
     "batch": ""
   },
@@ -2445,6 +2421,30 @@
       "eau de brun",
       "french avenue brun",
       "fa eau de brun"
+    ],
+    "batch": ""
+  },
+  {
+    "id": 131,
+    "name": "French Avenue Liquid Brun",
+    "displayName": "French Avenue Liquid Brun",
+    "prices": {
+      "2": 140,
+      "5": 320,
+      "10": 560,
+      "15": 840,
+      "20": 1220,
+      "30": 1660
+    },
+    "premium10": 720,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "liquid brun",
+      "fa liquid brun"
     ],
     "batch": ""
   }
