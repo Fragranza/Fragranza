@@ -2473,5 +2473,32 @@
       "ahmed al maghribi oud roses"
     ],
     "batch": ""
+  },
+  {
+    "id": 133,
+    "name": "Yves Saint Laurent Y EDP",
+    "displayName": "Yves Saint Laurent Y EDP",
+    "prices": {
+      "2": 300,
+      "5": 800,
+      "10": 1550,
+      "15": 2250,
+      "20": 2950,
+      "30": 4400
+    },
+    "premium10": 1710,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "male",
+    "featured": false,
+    "aliases": [
+      "ysl y",
+      "ysl y edp",
+      "y edp",
+      "yves saint laurent y",
+      "ysl"
+    ],
+    "batch": ""
   }
 ]
