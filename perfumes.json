@@ -2447,5 +2447,31 @@
       "fa liquid brun"
     ],
     "batch": ""
+  },
+  {
+    "id": 132,
+    "name": "Ahmed Al Maghribi Oud & Roses",
+    "displayName": "Ahmed Al Maghribi Oud & Roses",
+    "prices": {
+      "2": 260,
+      "5": 640,
+      "10": 1160,
+      "15": 1760,
+      "20": 2400,
+      "30": 0
+    },
+    "premium10": 1320,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "oud & roses",
+      "oud and roses",
+      "oud roses",
+      "ahmed al maghribi oud roses"
+    ],
+    "batch": ""
   }
 ]
