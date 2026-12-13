@@ -2500,5 +2500,30 @@
       "ysl"
     ],
     "batch": ""
+  },
+  {
+    "id": 134,
+    "name": "Assaf Attacks",
+    "displayName": "Assaf Attacks",
+    "prices": {
+      "2": 160,
+      "5": 380,
+      "10": 680,
+      "15": 980,
+      "20": 1360,
+      "30": 2060
+    },
+    "premium10": 840,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "attacks",
+      "assaf attack",
+      "assaf"
+    ],
+    "batch": ""
   }
 ]
