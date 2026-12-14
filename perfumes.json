@@ -852,32 +852,6 @@
     "batch": ""
   },
   {
-    "id": 57,
-    "name": "Atralia Absolute Ice",
-    "displayName": "Atralia Absolute Ice",
-    "prices": {
-      "2": 100,
-      "5": 0,
-      "10": 0,
-      "15": 0,
-      "20": 0,
-      "30": 0
-    },
-    "out": false,
-    "sale": false,
-    "offer": null,
-    "gender": "unisex",
-    "featured": false,
-    "aliases": [
-      "absolute ice",
-      "atralia ice"
-    ],
-    "batch": "",
-    "hideVariants": [
-      "roll"
-    ]
-  },
-  {
     "id": 58,
     "name": "Rayhaan Pacific Aura",
     "displayName": "Rayhaan Pacific Aura",
