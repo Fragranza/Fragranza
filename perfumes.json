@@ -680,30 +680,6 @@
     "batch": ""
   },
   {
-    "id": 48,
-    "name": "French Avenue Liquid Brun Limited Edition",
-    "displayName": "French Avenue Liquid Brun Limited Edition",
-    "prices": {
-      "2": 140,
-      "5": 340,
-      "10": 600,
-      "15": 860,
-      "20": 1200,
-      "30": 1820
-    },
-    "out": true,
-    "sale": false,
-    "offer": null,
-    "gender": "unisex",
-    "featured": false,
-    "aliases": [
-      "liquid brun",
-      "french avenue liquid brun",
-      "liquid brun limited edition"
-    ],
-    "batch": ""
-  },
-  {
     "id": 49,
     "name": "Armaf Club de Nuit Intense Man EDP",
     "displayName": "Armaf Club de Nuit Intense Man EDP",
@@ -2497,6 +2473,57 @@
       "attacks",
       "assaf attack",
       "assaf"
+    ],
+    "batch": ""
+  },
+  {
+    "id": 135,
+    "name": "Rasasi Hawas Boa Limited Edition",
+    "displayName": "Rasasi Hawas Boa Limited Edition",
+    "prices": {
+      "2": 200,
+      "5": 460,
+      "10": 820,
+      "15": 1240,
+      "20": 1720,
+      "30": 2480
+    },
+    "premium10": 980,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "male",
+    "featured": false,
+    "aliases": [
+      "hawas boa",
+      "boa",
+      "rasasi boa",
+      "boa limited edition"
+    ],
+    "batch": ""
+  },
+  {
+    "id": 136,
+    "name": "Khadlaj Onyx Galaxy",
+    "displayName": "Khadlaj Onyx Galaxy",
+    "prices": {
+      "2": 120,
+      "5": 300,
+      "10": 540,
+      "15": 840,
+      "20": 1180,
+      "30": 1660
+    },
+    "premium10": 700,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "onyx galaxy",
+      "onyx",
+      "khadlaj onyx"
     ],
     "batch": ""
   }
