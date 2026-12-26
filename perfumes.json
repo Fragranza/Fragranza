@@ -2333,5 +2333,30 @@
       "khadlaj onyx"
     ],
     "batch": ""
+  },
+  {
+    "id": 137,
+    "name": "Rasasi Shuhrah Elixir",
+    "displayName": "Rasasi Shuhrah Elixir",
+    "prices": {
+      "2": 100,
+      "5": 260,
+      "10": 460,
+      "15": 660,
+      "20": 940,
+      "30": 1380
+    },
+    "premium10": 620,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "shuhrah elixir",
+      "shuhrah",
+      "rasasi shuhrah elixir"
+    ],
+    "batch": ""
   }
 ]
