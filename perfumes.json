@@ -1682,29 +1682,6 @@
     "batch": ""
   },
   {
-    "id": 110,
-    "name": "Mykonos Inferno",
-    "displayName": "Mykonos Inferno",
-    "prices": {
-      "2": 120,
-      "5": 300,
-      "10": 560,
-      "15": 860,
-      "20": 1140,
-      "30": 1720
-    },
-    "out": false,
-    "sale": false,
-    "offer": null,
-    "gender": "unisex",
-    "featured": false,
-    "aliases": [
-      "inferno",
-      "mykonos inferno"
-    ],
-    "batch": ""
-  },
-  {
     "id": 111,
     "name": "Mykonos Marbella",
     "displayName": "Mykonos Marbella",
