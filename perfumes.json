@@ -637,6 +637,30 @@
     ]
   },
   {
+    "id": 48,
+    "name": "French Avenue Liquid Brun Limited Edition",
+    "displayName": "French Avenue Liquid Brun Limited Edition",
+    "prices": {
+      "2": 140,
+      "5": 340,
+      "10": 600,
+      "15": 860,
+      "20": 1200,
+      "30": 1820
+    },
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "liquid brun",
+      "french avenue liquid brun",
+      "liquid brun limited edition"
+    ],
+    "batch": ""
+  },
+  {
     "id": 49,
     "name": "Armaf Club de Nuit Intense Man EDP",
     "displayName": "Armaf Club de Nuit Intense Man EDP",
