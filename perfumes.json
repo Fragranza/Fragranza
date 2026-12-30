@@ -271,20 +271,21 @@
     "id": 15,
     "name": "Rayhaan Italia",
     "prices": {
-      "2": 100,
-      "5": 220,
-      "10": 380,
-      "15": 540,
-      "20": 780,
-      "30": 1120
+      "2": 120,
+      "5": 240,
+      "10": 420,
+      "15": 600,
+      "20": 1100,
+      "30": 1240
     },
-    "out": true,
+    "out": false,
     "sale": false,
     "offer": null,
     "gender": "male",
     "displayName": "Rayhaan Italia",
     "aliases": [],
-    "batch": "Italia0626"
+    "batch": "Italia0626",
+    "premium10": 580
   },
   {
     "id": 16,
