@@ -2360,5 +2360,29 @@
       "rasasi shuhrah elixir"
     ],
     "batch": ""
+  },
+  {
+    "id": 138,
+    "name": "Rayhaan Crimson",
+    "displayName": "Rayhaan Crimson",
+    "prices": {
+      "2": 100,
+      "5": 240,
+      "10": 420,
+      "15": 600,
+      "20": 860,
+      "30": 1240
+    },
+    "premium10": 580,
+    "out": false,
+    "sale": false,
+    "offer": null,
+    "gender": "unisex",
+    "featured": false,
+    "aliases": [
+      "crimson",
+      "rayhaan crimson"
+    ],
+    "batch": ""
   }
 ]
