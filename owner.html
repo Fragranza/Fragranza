@@ -243,6 +243,10 @@ body {
 .oi-select { margin-top: 6px; max-width: 100%; background: var(--bg3); border: 0.5px solid rgba(200,169,110,0.35); border-radius: 6px; color: var(--text); font: 300 12px 'Poppins', sans-serif; padding: 6px 26px 6px 8px; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c8a96e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
 .oi-select:focus { border-color: var(--accent); }
+.dc-wrap { display:inline-flex; align-items:center; gap:3px; margin-right:8px; flex-shrink:0; }
+.dc-num { width:44px; background:var(--bg2); border:0.5px solid var(--border); border-radius:6px; padding:5px 4px; color:var(--text); font-family:'Poppins',sans-serif; font-weight:300; font-size:12px; outline:none; text-align:center; }
+.dc-unit { background:var(--bg2); border:0.5px solid var(--border); border-radius:6px; padding:5px 2px; color:var(--accent); font-family:'Poppins',sans-serif; font-weight:300; font-size:12px; outline:none; }
+.oi-disc { width:52px; background:var(--bg2); border:0.5px solid var(--border); border-radius:6px; padding:5px 6px; color:var(--text); font-family:'Poppins',sans-serif; font-weight:300; font-size:12px; outline:none; text-align:center; margin-right:8px; }
 .oi-price { font-size: 16px; font-weight: 500; color: var(--accent); white-space: nowrap; }
 .oi-remove {
   background: none;
@@ -612,6 +616,7 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
 .pt-qty { display: flex; align-items: center; gap: 6px; }
 .pt-qty button { width: 24px; height: 24px; border-radius: 99px; border: 0.5px solid var(--border2); background: none; color: var(--text); cursor: pointer; font-size: 14px; line-height: 1; }
 .pt-dec-price { color: var(--accent); min-width: 56px; text-align: right; white-space: nowrap; }
+.pt-disc { width:54px; background:var(--bg2); border:0.5px solid var(--border); border-radius:6px; padding:5px 6px; color:var(--text); font-family:'Poppins',sans-serif; font-weight:300; font-size:12px; outline:none; text-align:center; }
 .pt-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 15px; padding: 2px 4px; }
 .pt-x:active { color: var(--danger); }
 .pt-cust { display: grid; grid-template-columns: 1fr 90px auto; gap: 6px; margin-top: 8px; }
@@ -816,6 +821,13 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
 
   <!-- PARTIAL -->
   <div class="page" id="page-partial">
+    <div class="calc-card" style="margin-bottom:12px;">
+      <button onclick="togglePtPaste()" id="pt-paste-btn" style="width:100%;background:rgba(200,169,110,0.08);border:0.5px solid rgba(200,169,110,0.3);border-radius:var(--radius-sm);padding:11px;color:var(--accent);font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;cursor:pointer;">Paste Customer Partial Order</button>
+      <div id="pt-paste-box" style="display:none;margin-top:8px;">
+        <textarea id="pt-paste-input" placeholder="Paste the customer's revised partial order here..." style="width:100%;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text);font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;resize:vertical;min-height:120px;outline:none;line-height:1.6;"></textarea>
+        <button onclick="importPartialOrder()" style="width:100%;background:var(--accent);border:none;border-radius:var(--radius-sm);padding:11px;color:#0a0a0a;font-family:'Poppins',sans-serif;font-size:13px;font-weight:400;cursor:pointer;margin-top:6px;">Fill Partial Form</button>
+      </div>
+    </div>
     <div class="calc-card">
       <div class="calc-title">Partial Order</div>
       <div class="calc-sub">Fill in the bottle, pick payment and delivery, then copy the summary for the customer.</div>
@@ -868,6 +880,11 @@ button, input, textarea, select { font-family: 'Poppins', sans-serif; }
         <input id="pt-adv" type="number" inputmode="numeric" min="0" placeholder="0" oninput="ptRun()" />
         <div class="pt-note">Leave empty if nothing is paid yet. The summary will show the balance still due.</div>
       </div>
+
+      <label class="pt-field" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" id="pt-confirm" onchange="ptRun()" style="width:18px;height:18px;accent-color:var(--accent);" />
+        <span style="font-size:13px;">Order confirmed (adds confirmation text to summary)</span>
+      </label>
 
       <div class="cr-box">
         <div class="cr-row"><span>Partial price</span><span id="pt-r-price">৳0</span></div>
@@ -1126,6 +1143,7 @@ function removeFromOrder(idx) {
 function clearOrder() {
   order = [];
   discountStr = '';
+  ordConfirm = false;
   updateBadge();
   renderOrder();
 }
@@ -1151,21 +1169,22 @@ function renderOrder() {
         <div class="oi-name" style="${o.custom ? 'color:var(--accent2);' : ''}">${esc(o.name)}</div>
         ${sizePicker(o, i) || `<div class="oi-size">${o.custom ? 'Custom item' : sizeLabel(o.size) + ' ml' + (o.variant ? ' · ' + VARIANTS[o.variant] : '')}</div>`}
       </div>
-      <div class="oi-price">৳${o.price.toLocaleString()}</div>
+      ${dcHtml('oi', i, o.disc)}
+      <div class="oi-price">${itemDisc(o).amount ? `<s style="font-size:11px;color:var(--muted);font-weight:300;display:block;">৳${o.price.toLocaleString()}</s>` : ''}৳${itemNet(o).toLocaleString()}</div>
       <button class="oi-remove" onclick="removeFromOrder(${i})" aria-label="Remove">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>`).join('');
 
-  const perfumeTotal = order.reduce((s, o) => s + o.price, 0);
+  const perfumeTotal = order.reduce((s, o) => s + itemNet(o), 0);
   const totalMl = Math.round(order.reduce((s, o) => s + (o.ml != null ? o.ml : (o.size ? parseFloat(sizeLabel(o.size)) : 0)), 0) * 10) / 10;
   currentGrandTotal = perfumeTotal;
 
   // group for item list
   const map = {};
   order.forEach((o, i) => {
-    const k = o.custom ? 'custom-' + i + '-' + o.price : o.pid + '-' + o.size + '-' + (o.variant || '');
-    if (!map[k]) map[k] = { name: o.name, size: o.size, variant: o.variant, price: o.price, qty: 0, custom: o.custom };
+    const k = (o.custom ? 'custom-' + i + '-' + o.price : o.pid + '-' + o.size + '-' + (o.variant || '')) + '|' + (o.disc || '');
+    if (!map[k]) map[k] = { name: o.name, size: o.size, variant: o.variant, price: itemNet(o), orig: o.price, dl: itemDisc(o), qty: 0, custom: o.custom };
     if (!o.custom) map[k].qty++;
     else map[k].qty = (map[k].qty || 0) + 1;
   });
@@ -1211,9 +1230,9 @@ function renderOrder() {
     </div>
 
     <!-- STEP 2b: Discount -->
-    <div class="step-label">Discount<span class="opt">optional · 10% or an amount like 200</span></div>
+    <div class="step-label">Discount<span class="opt">optional · choose ৳ amount or % percent</span></div>
     <div class="disc-wrap">
-      <input class="disc-input" id="discount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10%  or  200" value="${esc(discountStr)}" oninput="discountStr=this.value;recalc()" />
+      <div style="display:flex;gap:6px;"><input class="disc-input" id="discount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Amount or percent" value="${esc(dcSplit(discountStr).n)}" oninput="billDiscChange()" /><select class="dc-unit" id="discount-unit" onchange="billDiscChange()" aria-label="Discount type" style="padding:0 10px;font-size:14px;"><option value=""${dcSplit(discountStr).u ? '' : ' selected'}>৳ Amount</option><option value="%"${dcSplit(discountStr).u ? ' selected' : ''}>% Percent</option></select></div>
       <div class="disc-chips">
         <button class="disc-chip" onclick="setDiscount('5%')">5%</button>
         <button class="disc-chip" onclick="setDiscount('10%')">10%</button>
@@ -1274,6 +1293,10 @@ function renderOrder() {
 
     <!-- STEP 6: Copy buttons -->
     <div class="step-label">Send to Customer</div>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:10px;">
+      <input type="checkbox" ${ordConfirm ? 'checked' : ''} onchange="ordSetConfirm(this.checked)" style="width:18px;height:18px;accent-color:var(--accent);" />
+      <span style="font-size:13px;">Order confirmed (adds confirmation text to copied summary)</span>
+    </label>
     <button class="btn-copy" onclick="copyFull()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       Copy Full Order Summary
@@ -1309,6 +1332,35 @@ function selectDelivery(type) {
 
 /* ---- DISCOUNT: "10%" = percent, "200" = flat amount (taken off the perfume total, not delivery) ---- */
 let discountStr = '';
+let ordConfirm = false;
+/* Discount control: number box + ৳ / % selector. Stored as "10%" or "50". */
+function dcSplit(v) { v = String(v || '').trim(); return v.endsWith('%') ? { n: v.slice(0, -1).trim(), u: '%' } : { n: v.replace(/[৳,\s]|tk$/gi, ''), u: '' }; }
+function dcHtml(kind, i, v) {
+  const d = dcSplit(v);
+  return '<span class="dc-wrap"><input class="dc-num" id="' + kind + '-disc-' + i + '" type="text" inputmode="decimal" autocomplete="off" placeholder="Disc" value="' + esc(d.n) + '" oninput="dcChange(\'' + kind + '\',' + i + ')" />' +
+    '<select class="dc-unit" id="' + kind + '-dsel-' + i + '" onchange="dcChange(\'' + kind + '\',' + i + ')" aria-label="Discount type"><option value=""' + (d.u ? '' : ' selected') + '>৳</option><option value="%"' + (d.u ? ' selected' : '') + '>%</option></select></span>';
+}
+function dcChange(kind, i) {
+  const n = document.getElementById(kind + '-disc-' + i).value.trim();
+  const u = document.getElementById(kind + '-dsel-' + i).value;
+  const v = n ? n + u : '';
+  if (kind === 'oi') ordSetDisc(i, v); else ptSetDisc(i, v);
+}
+function itemDisc(o) { return parseDiscount(o.disc, o.price); }
+function itemNet(o) { return o.price - itemDisc(o).amount; }
+function ordSetDisc(i, v) {
+  order[i].disc = v;
+  const adv = (document.getElementById('advance-input') || {}).value || '';
+  const del = selectedDelivery;
+  renderOrder();
+  selectDelivery(del);
+  const a = document.getElementById('advance-input'); if (a) a.value = adv;
+  recalc();
+  const el = document.getElementById('oi-disc-' + i);
+  if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+}
+function ordSetConfirm(v) { ordConfirm = v; }
+function confirmText() { return ordConfirm ? '\n\n✅ Order Confirmed. Thank you for choosing Fragranza!' : ''; }
 function parseDiscount(str, base) {
   const t = String(str || '').replace(/[,\s\u09f3]/g, '').replace(/tk$/i, '');
   if (!t) return { amount: 0, label: '', valid: true, empty: true };
@@ -1322,17 +1374,23 @@ function parseDiscount(str, base) {
   return { amount: Math.min(Math.round(n), base), label: '', valid: true };
 }
 function billInfo() {
-  const gross = order.reduce((s, o) => s + o.price, 0);
+  const gross = order.reduce((s, o) => s + itemNet(o), 0);
   const d = parseDiscount(discountStr, gross);
   return { gross, disc: d.amount, discLabel: d.label, valid: d.valid, empty: !!d.empty, net: gross - d.amount };
 }
 function discountLine(bill) {
   return bill.disc > 0 ? '\nDiscount' + bill.discLabel + ': -\u09f3' + bill.disc.toLocaleString() : '';
 }
+function billDiscChange() {
+  const n = document.getElementById('discount-input').value.trim();
+  discountStr = n ? n + document.getElementById('discount-unit').value : '';
+  recalc();
+}
 function setDiscount(v) {
   discountStr = v;
-  const el = document.getElementById('discount-input');
-  if (el) el.value = v;
+  const el = document.getElementById('discount-input'), u = document.getElementById('discount-unit');
+  if (el) el.value = dcSplit(v).n;
+  if (u) u.value = dcSplit(v).u;
   recalc();
 }
 
@@ -1421,17 +1479,21 @@ function recalc() {
   }
 }
 
+function itemDiscNote(g) {
+  if (!g.dl || !g.dl.amount) return '';
+  return ' (' + (g.dl.label ? g.dl.label.replace(/[ ()]/g, '') : '৳' + g.dl.amount.toLocaleString()) + ' off, was ৳' + (g.orig * g.qty).toLocaleString() + ')';
+}
 function getOrderLines() {
   const map = {};
   order.forEach((o, i) => {
-    const k = o.custom ? 'custom-' + i : o.pid + '-' + o.size + '-' + (o.variant || '');
-    if (!map[k]) map[k] = { name: o.name, size: o.size, variant: o.variant, price: o.price, qty: 0, custom: o.custom };
+    const k = (o.custom ? 'custom-' + i : o.pid + '-' + o.size + '-' + (o.variant || '')) + '|' + (o.disc || '');
+    if (!map[k]) map[k] = { name: o.name, size: o.size, variant: o.variant, price: itemNet(o), orig: o.price, dl: itemDisc(o), qty: 0, custom: o.custom };
     map[k].qty++;
   });
   return Object.values(map).map(g =>
     g.custom
-      ? `• ${g.name}${g.qty > 1 ? ' ×' + g.qty : ''} — ৳${(g.price * g.qty).toLocaleString()}`
-      : `• ${g.name} ${sizeText(g)}${g.qty > 1 ? ' ×' + g.qty : ''} — ৳${(g.price * g.qty).toLocaleString()}`
+      ? `• ${g.name}${g.qty > 1 ? ' ×' + g.qty : ''} — ৳${(g.price * g.qty).toLocaleString()}${itemDiscNote(g)}`
+      : `• ${g.name} ${sizeText(g)}${g.qty > 1 ? ' ×' + g.qty : ''} — ৳${(g.price * g.qty).toLocaleString()}${itemDiscNote(g)}`
   );
 }
 
@@ -1452,7 +1514,7 @@ function copyFull() {
     delLine = delAmt > 0 ? `\nDelivery (${selectedDelivery === 'inside' ? 'Inside Dhaka' : 'Outside Dhaka'}): ৳${delAmt}` : '';
     totalLine = `Total Bill: ৳${grandTotal.toLocaleString()}`;
   }
-  const text = `*Fragranza Order*\n\n${lines.join('\n')}\n\nPerfume Total: ৳${bill.gross.toLocaleString()}${discountLine(bill)}${delLine}\n\n${totalLine}`;
+  const text = `*Fragranza Order*\n\n${lines.join('\n')}\n\nPerfume Total: ৳${bill.gross.toLocaleString()}${discountLine(bill)}${delLine}\n\n${totalLine}${confirmText()}`;
   navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => showToast('Could not copy'));
 }
 
@@ -1479,7 +1541,7 @@ function copyWithTransaction() {
     totalLine = `Total Bill: ৳${grandTotal.toLocaleString()}`;
     dueLine = `Due Bill: ৳${Math.abs(due).toLocaleString()}${due < 0 ? ' (Overpaid)' : due === 0 ? ' (Settled)' : ''}`;
   }
-  const text = `*Fragranza Order*\n\n${lines.join('\n')}\n\nPerfume Total: ৳${bill.gross.toLocaleString()}${discountLine(bill)}${delLine}\n${totalLine}\n\nAdvance Paid: ৳${advance.toLocaleString()}\n${dueLine}`;
+  const text = `*Fragranza Order*\n\n${lines.join('\n')}\n\nPerfume Total: ৳${bill.gross.toLocaleString()}${discountLine(bill)}${delLine}\n${totalLine}\n\nAdvance Paid: ৳${advance.toLocaleString()}\n${dueLine}${confirmText()}`;
   navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => showToast('Could not copy'));
 }
 
@@ -1578,6 +1640,110 @@ function togglePasteBox() {
   if (open) document.getElementById('paste-input').focus();
 }
 
+// Helper: try to match a name string against the perfume list
+// Generic words that appear across many product names — sharing these alone
+// should never be enough to call it a match (e.g. "Intense", "EDT", "Prestige").
+const GENERIC_WORDS = new Set(['edt','edp','eau','de','par','pour','homme','femme','men','man','woman','for','him','her','and','the','by','extrait','intense','parfum','perfume','collector','collectors','edition','prestige']);
+
+function matchPerfume(rawName) {
+  const rn = rawName.toLowerCase().trim();
+  if (!rn) return null;
+
+  // Tier 1: exact match on name / display name first, then exact alias. If several
+  // perfumes share the same exact alias (e.g. "liquid brun"), prefer the one whose
+  // real name is shortest (the standard version, not the Limited Edition).
+  let hit = perfumes.find(p => p.name.toLowerCase() === rn || displayNameOf(p).toLowerCase() === rn);
+  if (hit) return hit;
+  const aliasHits = perfumes.filter(p => (p.aliases || []).some(a => a.toLowerCase() === rn));
+  if (aliasHits.length) {
+    aliasHits.sort((x, y) => displayNameOf(x).length - displayNameOf(y).length);
+    return aliasHits[0];
+  }
+
+  // Tier 2: one name fully contains the other (substring), or alias substring —
+  // scanned across the whole list, and only returns a match if exactly one
+  // perfume qualifies. If the input is ambiguous (e.g. "Hawas" alone matches
+  // 6 different Rasasi Hawas variants), that's treated as no match rather
+  // than silently picking whichever one happens to sit first in the list.
+  const tier2Matches = perfumes.filter(p => {
+    const pn = p.name.toLowerCase();
+    const dn = displayNameOf(p).toLowerCase();
+    const aliasSub = (p.aliases || []).some(a => { const al = a.toLowerCase(); return al.includes(rn) || rn.includes(al); });
+    return pn.includes(rn) || dn.includes(rn) || rn.includes(pn) || rn.includes(dn) || aliasSub;
+  });
+  if (tier2Matches.length === 1) return tier2Matches[0];
+  if (tier2Matches.length > 1) {
+    // Among the ambiguous candidates, prefer an exact substring match on the
+    // full input over a shorter partial overlap, if that narrows it to one.
+    const exactContains = tier2Matches.filter(p => rn.includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(rn));
+    if (exactContains.length === 1) return exactContains[0];
+    return null; // genuinely ambiguous — fall through to unresolved, not a guess
+  }
+
+  // Tier 3 (last resort): fuzzy word overlap. Only counts DISTINCTIVE words
+  // (skips generic terms like "EDT"/"Intense"/"Prestige" that show up on many
+  // products), scores every perfume, and only returns a match if there's a
+  // single clear winner — an ambiguous tie is treated as no match rather than
+  // guessing wrong.
+  const rnWords = rn.split(' ').filter(w => w.length > 2 && !GENERIC_WORDS.has(w));
+  let bestScore = 0, bestMatches = [];
+  perfumes.forEach(p => {
+    const pn = p.name.toLowerCase();
+    const pnWords = pn.split(' ').filter(w => w.length > 2 && !GENERIC_WORDS.has(w));
+    const score = Math.min(
+      pnWords.filter(w => rn.includes(w)).length,
+      rnWords.filter(w => pn.includes(w)).length
+    ) ? Math.max(pnWords.filter(w => rn.includes(w)).length, rnWords.filter(w => pn.includes(w)).length) : 0;
+    if (score >= 2) {
+      if (score > bestScore) { bestScore = score; bestMatches = [p]; }
+      else if (score === bestScore) { bestMatches.push(p); }
+    }
+  });
+  return bestMatches.length === 1 ? bestMatches[0] : null;
+}
+
+// Helper: extract a size token (e.g. "2ml", "2 ml", "1.5ml", "2ml each") from a line.
+// "1.5ml" is the customer-facing label for the internal size-2 price slot, so it
+// maps back to 2 here — everything downstream (price lookups, imported.size, etc.)
+// keeps using the internal numeric key.
+function extractSize(line) {
+  const m = line.match(/(\d+(?:\.\d+)?)\s*ml/i);
+  if (!m) return null;
+  const val = parseFloat(m[1]);
+  if (val === 1.5) return 2; // "1.5ml" is the label for the internal size-2 slot
+  return Math.round(val);
+}
+
+function extractPrice(line) {
+  // ৳ symbol (with or without a space after it), or Tk/BDT/Taka notation as a fallback —
+  // in case the currency glyph got dropped/substituted by whatever it was copied from.
+  let m = line.match(/৳\s*([\d,]+)/);
+  if (!m) m = line.match(/\b(?:tk|bdt|taka)\.?\s*([\d,]+)/i);
+  return m ? parseInt(m[1].replace(/,/g, '')) : null;
+}
+
+function extractQty(line) {
+  // "x2" / "× 2" after the item, or "2x" in front of it. The x must stand alone,
+  // otherwise names ending in x (Rayhaan Equinox 10ml) get read as a quantity.
+  let m = line.match(/(?:^|[\s(,])[x×]\s*(\d+)(?!\w)/i);
+  if (m) return parseInt(m[1]);
+  m = line.match(/(?:^|[\s(,])(\d+)\s*[x×](?=\s|$)/i);
+  return m ? parseInt(m[1]) : 1;
+}
+
+function cleanName(line) {
+  return line
+    .replace(/\d+(?:\.\d+)?\s*ml/gi, '')
+    .replace(/(^|[\s(,])[x×]\s*\d+(?!\w)/gi, '$1')
+    .replace(/(^|[\s(,])\d+\s*[x×](?=\s|$)/gi, '$1')
+    .replace(/৳\s*[\d,]+/g, '')
+    .replace(/\b(?:tk|bdt|taka)\.?\s*[\d,]+/gi, '')
+    .replace(/^[\s\-•*–—‣▪●·]+/, '')   // strip leading bullets/dashes only
+    .replace(/[\s\-•*–—‣▪●·]+$/, '')   // strip trailing bullets/dashes only (handles "— ৳100" leftovers)
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function importPastedOrder() {
   const rawText = document.getElementById('paste-input').value.trim();
   if (!rawText) { showToast('Paste an order first'); return; }
@@ -1593,111 +1759,25 @@ function importPastedOrder() {
 
   const rawLines = text.split('\n').map(l => l.trim());
   const imported = [];
+  // Summary lines the customer may have revised: delivery area + advance paid
+  let pasteDelivery = null, pasteAdvance = null;
+  rawLines.forEach(l => {
+    const clean = l.replace(/[*_]/g, '');
+    if (/^\s*delivery/i.test(clean)) {
+      const inside = /inside/i.test(clean), outside = /outside/i.test(clean);
+      if (inside && outside) pasteDelivery = 'both';
+      else if (inside) pasteDelivery = 'inside';
+      else if (outside) pasteDelivery = 'outside';
+    }
+    if (/^\s*(advance|adv\b)/i.test(clean)) {
+      const m = clean.match(/(?:৳|tk\.?|bdt)?\s*([\d,]+(?:\.\d+)?)/i);
+      const after = clean.replace(/^[^:\-–—=]*[:\-–—=]?/, '');
+      const mm = after.match(/([\d,]+(?:\.\d+)?)/) || m;
+      if (mm) pasteAdvance = Math.round(parseFloat(mm[1].replace(/,/g, '')));
+    }
+  });
   const mismatches = [];
   const unresolved = [];
-
-  // Helper: try to match a name string against the perfume list
-  // Generic words that appear across many product names — sharing these alone
-  // should never be enough to call it a match (e.g. "Intense", "EDT", "Prestige").
-  const GENERIC_WORDS = new Set(['edt','edp','eau','de','par','pour','homme','femme','men','man','woman','for','him','her','and','the','by','extrait','intense','parfum','perfume','collector','collectors','edition','prestige']);
-
-  function matchPerfume(rawName) {
-    const rn = rawName.toLowerCase().trim();
-    if (!rn) return null;
-
-    // Tier 1: exact match on name / display name / alias — checked across the
-    // WHOLE list before anything looser is even considered.
-    let hit = perfumes.find(p => {
-      const pn = p.name.toLowerCase();
-      const dn = displayNameOf(p).toLowerCase();
-      const aliasExact = (p.aliases || []).some(a => a.toLowerCase() === rn);
-      return pn === rn || dn === rn || aliasExact;
-    });
-    if (hit) return hit;
-
-    // Tier 2: one name fully contains the other (substring), or alias substring —
-    // scanned across the whole list, and only returns a match if exactly one
-    // perfume qualifies. If the input is ambiguous (e.g. "Hawas" alone matches
-    // 6 different Rasasi Hawas variants), that's treated as no match rather
-    // than silently picking whichever one happens to sit first in the list.
-    const tier2Matches = perfumes.filter(p => {
-      const pn = p.name.toLowerCase();
-      const dn = displayNameOf(p).toLowerCase();
-      const aliasSub = (p.aliases || []).some(a => { const al = a.toLowerCase(); return al.includes(rn) || rn.includes(al); });
-      return pn.includes(rn) || dn.includes(rn) || rn.includes(pn) || rn.includes(dn) || aliasSub;
-    });
-    if (tier2Matches.length === 1) return tier2Matches[0];
-    if (tier2Matches.length > 1) {
-      // Among the ambiguous candidates, prefer an exact substring match on the
-      // full input over a shorter partial overlap, if that narrows it to one.
-      const exactContains = tier2Matches.filter(p => rn.includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(rn));
-      if (exactContains.length === 1) return exactContains[0];
-      return null; // genuinely ambiguous — fall through to unresolved, not a guess
-    }
-
-    // Tier 3 (last resort): fuzzy word overlap. Only counts DISTINCTIVE words
-    // (skips generic terms like "EDT"/"Intense"/"Prestige" that show up on many
-    // products), scores every perfume, and only returns a match if there's a
-    // single clear winner — an ambiguous tie is treated as no match rather than
-    // guessing wrong.
-    const rnWords = rn.split(' ').filter(w => w.length > 2 && !GENERIC_WORDS.has(w));
-    let bestScore = 0, bestMatches = [];
-    perfumes.forEach(p => {
-      const pn = p.name.toLowerCase();
-      const pnWords = pn.split(' ').filter(w => w.length > 2 && !GENERIC_WORDS.has(w));
-      const score = Math.min(
-        pnWords.filter(w => rn.includes(w)).length,
-        rnWords.filter(w => pn.includes(w)).length
-      ) ? Math.max(pnWords.filter(w => rn.includes(w)).length, rnWords.filter(w => pn.includes(w)).length) : 0;
-      if (score >= 2) {
-        if (score > bestScore) { bestScore = score; bestMatches = [p]; }
-        else if (score === bestScore) { bestMatches.push(p); }
-      }
-    });
-    return bestMatches.length === 1 ? bestMatches[0] : null;
-  }
-
-  // Helper: extract a size token (e.g. "2ml", "2 ml", "1.5ml", "2ml each") from a line.
-  // "1.5ml" is the customer-facing label for the internal size-2 price slot, so it
-  // maps back to 2 here — everything downstream (price lookups, imported.size, etc.)
-  // keeps using the internal numeric key.
-  function extractSize(line) {
-    const m = line.match(/(\d+(?:\.\d+)?)\s*ml/i);
-    if (!m) return null;
-    const val = parseFloat(m[1]);
-    if (val === 1.5) return 2; // "1.5ml" is the label for the internal size-2 slot
-    return Math.round(val);
-  }
-
-  function extractPrice(line) {
-    // ৳ symbol (with or without a space after it), or Tk/BDT/Taka notation as a fallback —
-    // in case the currency glyph got dropped/substituted by whatever it was copied from.
-    let m = line.match(/৳\s*([\d,]+)/);
-    if (!m) m = line.match(/\b(?:tk|bdt|taka)\.?\s*([\d,]+)/i);
-    return m ? parseInt(m[1].replace(/,/g, '')) : null;
-  }
-
-  function extractQty(line) {
-    // "x2" / "× 2" after the item, or "2x" in front of it. The x must stand alone,
-    // otherwise names ending in x (Rayhaan Equinox 10ml) get read as a quantity.
-    let m = line.match(/(?:^|[\s(,])[x×]\s*(\d+)(?!\w)/i);
-    if (m) return parseInt(m[1]);
-    m = line.match(/(?:^|[\s(,])(\d+)\s*[x×](?=\s|$)/i);
-    return m ? parseInt(m[1]) : 1;
-  }
-
-  function cleanName(line) {
-    return line
-      .replace(/\d+(?:\.\d+)?\s*ml/gi, '')
-      .replace(/(^|[\s(,])[x×]\s*\d+(?!\w)/gi, '$1')
-      .replace(/(^|[\s(,])\d+\s*[x×](?=\s|$)/gi, '$1')
-      .replace(/৳\s*[\d,]+/g, '')
-      .replace(/\b(?:tk|bdt|taka)\.?\s*[\d,]+/gi, '')
-      .replace(/^[\s\-•*–—‣▪●·]+/, '')   // strip leading bullets/dashes only
-      .replace(/[\s\-•*–—‣▪●·]+$/, '')   // strip trailing bullets/dashes only (handles "— ৳100" leftovers)
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
 
   // Strip out summary/total lines first, keep track of blank lines for grouping
   const lines = [];
@@ -1786,6 +1866,13 @@ function importPastedOrder() {
   document.getElementById('paste-toggle-btn').style.background = 'rgba(200,169,110,0.08)';
 
   renderOrder();
+
+  if (pasteDelivery) selectDelivery(pasteDelivery);
+  if (pasteAdvance != null && !isNaN(pasteAdvance)) {
+    const advEl = document.getElementById('advance-input');
+    if (advEl) { advEl.value = pasteAdvance || ''; }
+  }
+  if (pasteDelivery || pasteAdvance) recalc();
 
   if (mismatches.length > 0) {
     const mismatchHtml = mismatches.map(m =>
@@ -2200,10 +2287,14 @@ function ptQty(i, d) {
 function ptRemove(i) { ptDecants.splice(i, 1); ptRun(); }
 function ptDecLabel(d) { return d.name + (d.size ? ' ' + sizeText(d) : ''); }
 
+function ptDisc(d) { return parseDiscount(d.disc, d.price * d.qty); }
+function ptLine(d) { return d.price * d.qty - ptDisc(d).amount; }
+function ptSetDisc(i, v) { ptDecants[i].disc = v; ptRun(); }
+
 function ptCalc() {
   const name = document.getElementById('pt-name').value.trim();
   const price = Math.max(0, Math.round(+document.getElementById('pt-price').value || 0));
-  const dec = ptDecants.reduce((t, d) => t + d.price * d.qty, 0);
+  const dec = ptDecants.reduce((t, d) => t + ptLine(d), 0);
   const del = ptDel === 'custom' ? Math.max(0, Math.round(+document.getElementById('pt-custom').value || 0)) : PT_DEL[ptDel];
   // 1.5% is charged on everything the customer sends (partial + decants + delivery)
   const fee = ptPay === 'bank' ? 0 : Math.ceil((price + dec + del) * PT_FEE);
@@ -2216,7 +2307,7 @@ function ptText(c) {
   const tk = n => '৳' + n.toLocaleString();
   let t = 'Fragranza Partial Order\n\nPerfume: ' + (c.name || '—') + '\nPartial Price: ' + tk(c.price) + '\n';
   if (ptDecants.length) {
-    t += '\nDecants:\n' + ptDecants.map(d => '- ' + ptDecLabel(d) + (d.qty > 1 ? ' x' + d.qty : '') + ' — ' + tk(d.price * d.qty)).join('\n') +
+    t += '\nDecants:\n' + ptDecants.map(d => '- ' + ptDecLabel(d) + (d.qty > 1 ? ' x' + d.qty : '') + ' — ' + tk(ptLine(d)) + (ptDisc(d).amount ? ' (' + (ptDisc(d).label ? ptDisc(d).label.replace(/[ ()]/g, '') : tk(ptDisc(d).amount)) + ' off, was ' + tk(d.price * d.qty) + ')' : '')).join('\n') +
          '\nDecants Total: ' + tk(c.dec) + '\n';
   }
   t += '\nDelivery (' + PT_DEL_NAME[ptDel] + '): ' + tk(c.del) + '\n' +
@@ -2226,7 +2317,8 @@ function ptText(c) {
     t += 'Advance Paid: ' + tk(c.adv) + '\n' +
       (c.bal > 0 ? 'Balance Due: ' + tk(c.bal) : c.bal === 0 ? 'Balance Due: ৳0 (fully paid)' : 'Extra Paid: ' + tk(-c.bal)) + '\n';
   }
-  t += 'Payment: ' + PT_PAY_NAME[ptPay] + '\n\nFull advance payment is required. No cancellation or return.';
+  t += 'Payment: ' + PT_PAY_NAME[ptPay];
+  if (document.getElementById('pt-confirm') && document.getElementById('pt-confirm').checked) t += '\n\n✅ Order Confirmed. Thank you for choosing Fragranza!';
   return t;
 }
 
@@ -2237,10 +2329,11 @@ function ptRun() {
   document.getElementById('pt-r-dec-row').style.display = n ? 'flex' : 'none';
   document.getElementById('pt-r-dec-l').textContent = 'Decants (' + n + ')';
   document.getElementById('pt-r-dec').textContent = tk(c.dec);
-  document.getElementById('pt-decants').innerHTML = ptDecants.map((d, i) =>
+  if (!(document.activeElement && document.activeElement.classList.contains('dc-num'))) document.getElementById('pt-decants').innerHTML = ptDecants.map((d, i) =>
     '<div class="pt-dec"><div class="pt-dec-info">' + esc(d.name) + '<small>' + (d.size ? esc(sizeText(d)) : 'Custom') + ' · ৳' + d.price.toLocaleString() + ' each</small></div>' +
     '<div class="pt-qty"><button onclick="ptQty(' + i + ',-1)" aria-label="Less">−</button><span>' + d.qty + '</span><button onclick="ptQty(' + i + ',1)" aria-label="More">+</button></div>' +
-    '<div class="pt-dec-price">৳' + (d.price * d.qty).toLocaleString() + '</div>' +
+    dcHtml('pt', i, d.disc) +
+    '<div class="pt-dec-price">৳' + ptLine(d).toLocaleString() + '</div>' +
     '<button class="pt-x" onclick="ptRemove(' + i + ')" aria-label="Remove">✕</button></div>').join('');
   document.getElementById('pt-r-del-l').textContent = 'Delivery (' + PT_DEL_NAME[ptDel] + ')';
   document.getElementById('pt-r-del').textContent = tk(c.del);
@@ -2273,8 +2366,89 @@ function ptCopy() {
 
 function ptReset() {
   ['pt-name','pt-price','pt-custom','pt-adv','pt-dsearch','pt-cname','pt-cprice'].forEach(id => document.getElementById(id).value = '');
-  ptDecants = []; document.getElementById('pt-res').innerHTML = '';
+  ptDecants = []; document.getElementById('pt-res').innerHTML = ''; document.getElementById('pt-confirm').checked = false;
   ptSet('pay', 'bank'); ptSet('del', 'inside');
+}
+
+/* ---- PASTE PARTIAL ORDER ---- */
+function togglePtPaste() {
+  const b = document.getElementById('pt-paste-box');
+  const open = b.style.display === 'none';
+  b.style.display = open ? 'block' : 'none';
+  if (open) document.getElementById('pt-paste-input').focus();
+}
+
+function importPartialOrder() {
+  const raw = document.getElementById('pt-paste-input').value.trim();
+  if (!raw) { showToast('Paste a partial order first'); return; }
+  const text = raw.normalize('NFKC').replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').replace(/\u00A0/g, ' ').replace(/[*_]/g, '');
+  const lines = text.split('\n').map(l => l.trim());
+  const num = l => { const p = extractPrice(l); if (p != null) return p; const m = l.replace(/^[^:]*:/, '').match(/([\d,]+)/); return m ? parseInt(m[1].replace(/,/g, '')) : null; };
+
+  let name = '', price = null, adv = null, pay = null, del = null, delAmt = null;
+  const decLines = [];
+  let inDec = false;
+  lines.forEach(l => {
+    if (!l) { inDec = false; return; }
+    if (/^fragranza/i.test(l)) return;
+    if (/^perfume\s*:/i.test(l)) { name = l.replace(/^perfume\s*:/i, '').trim(); if (name === '—' || name === '-') name = ''; return; }
+    if (/^partial\s*price/i.test(l)) { price = num(l); return; }
+    if (/^decants\s*total/i.test(l)) { inDec = false; return; }
+    if (/^decants?\s*:?\s*$/i.test(l)) { inDec = true; return; }
+    if (/^delivery/i.test(l)) {
+      inDec = false;
+      delAmt = num(l);
+      if (/inside/i.test(l)) del = 'inside'; else if (/outside/i.test(l)) del = 'outside'; else del = 'custom';
+      return;
+    }
+    if (/^(bkash|nagad)\s*charge/i.test(l)) { pay = /bkash/i.test(l) ? 'bkash' : 'nagad'; inDec = false; return; }
+    if (/^advance/i.test(l)) { adv = num(l); inDec = false; return; }
+    if (/^payment\s*:/i.test(l)) { const v = l.toLowerCase(); pay = /bkash/.test(v) ? 'bkash' : /nagad/.test(v) ? 'nagad' : 'bank'; return; }
+    if (/^(total|balance|extra|due|full advance)/i.test(l)) { inDec = false; return; }
+    if (inDec || /^[-•*–—‣▪●·]\s*\S/.test(l)) { if (inDec || /৳|ml/i.test(l)) decLines.push(l); }
+  });
+
+  // Rebuild the form from scratch so nothing old is left behind
+  ptReset();
+  document.getElementById('pt-name').value = name;
+  if (price != null) document.getElementById('pt-price').value = price;
+
+  const unresolved = [];
+  decLines.forEach(l => {  // l reassigned below
+    const dm = l.match(/\(\s*(\d+(?:\.\d+)?%|৳?\s*\d[\d,]*)\s*off[^)]*\)/i);
+    if (dm) l = l.replace(dm[0], ' ');
+    const disc = dm ? dm[1].replace(/[৳,\s]/g, '') : '';
+    const vm = l.match(VARIANT_RE);
+    const noVar = vm ? l.replace(VARIANT_RE, ' ') : l;
+    const variant = vm ? (/roll/i.test(vm[0]) ? 'roll' : /atomi/i.test(vm[0]) ? 'atomizer' : 'spray') : null;
+    const size = extractSize(noVar);
+    const qty = extractQty(noVar);
+    const priceTxt = extractPrice(noVar);
+    const nm = cleanName(noVar);
+    if (!nm) return;
+    const p = matchPerfume(nm);
+    if (p && size && SIZES.includes(size)) {
+      const v = cleanVariant(size, variant);
+      const unit = effectivePrice(p, size) + (v === 'atomizer' ? atomExtra(p) : 0);
+      const ex = ptDecants.find(d => d.pid === p.id && d.size === size && d.variant === v);
+      if (ex) ex.qty += qty; else ptDecants.push({ pid: p.id, name: displayNameOf(p), size, variant: v, price: unit, qty, disc });
+    } else if (priceTxt) {
+      ptDecants.push({ pid: null, name: nm + (size ? ' ' + sizeLabel(size) + 'ml' : ''), size: null, variant: null, price: qty > 1 ? Math.round(priceTxt / qty) : priceTxt, qty });
+    } else unresolved.push(nm);
+  });
+
+  if (pay) ptSet('pay', pay);
+  if (del) {
+    ptSet('del', del);
+    if (del === 'custom' && delAmt != null) document.getElementById('pt-custom').value = delAmt;
+  }
+  if (adv) document.getElementById('pt-adv').value = adv;
+  if (/order confirmed/i.test(text)) document.getElementById('pt-confirm').checked = true;
+  ptRun();
+
+  document.getElementById('pt-paste-input').value = '';
+  document.getElementById('pt-paste-box').style.display = 'none';
+  showToast(unresolved.length ? 'Filled. Could not match: ' + unresolved.join(', ') : 'Partial order filled');
 }
 
 function showToast(msg) {
